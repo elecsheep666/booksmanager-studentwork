@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <h1>图书管理系统</h1>
+            <div class="user-info">
+                <span>管理员</span>
+            </div>
+        </header>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 侧边栏菜单 -->
+            <aside class="sidebar">
+                <nav class="menu">
+                    <div class="menu-group">
+                        <h3>图书管理</h3>
+                        <ul>
+                            <li><a href="#" data-page="books-list">图书列表</a></li>
+                            <li><a href="#" data-page="add-book">添加图书</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>用户管理</h3>
+                        <ul>
+                            <li><a href="#" data-page="users-list">用户列表</a></li>
+                            <li><a href="#" data-page="add-user">添加用户</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>借阅管理</h3>
+                        <ul>
+                            <li><a href="#" data-page="borrow-book">办理借阅</a></li>
+                            <li><a href="#" data-page="return-book">办理归还</a></li>
+                            <li><a href="#" data-page="renew-book">续借图书</a></li>
+                            <li><a href="#" data-page="current-borrows">当前借阅</a></li>
+                            <li><a href="#" data-page="history-borrows">历史借阅</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>系统管理</h3>
+                        <ul>
+                            <li><a href="#" data-page="borrow-rules">借阅规则</a></li>
+                            <li><a href="#" data-page="overdue-records">逾期管理</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu-group">
+                        <h3>数据统计</h3>
+                        <ul>
+                            <li><a href="#" data-page="top-books">借阅排行</a></li>
+                            <li><a href="#" data-page="user-stats">用户统计</a></li>
+                            <li><a href="#" data-page="category-stats">分类统计</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- 页面内容 -->
+            <main class="content">
+                <!-- 图书列表页面 -->
+                <div id="books-list" class="page active">
+                    <div class="page-header">
+                        <h2>图书列表</h2>
+                        <div class="search-bar">
+                            <input type="text" id="book-search" placeholder="搜索书名、作者、ISBN、分类...">
+                            <button id="search-books">搜索</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="books-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>书名</th>
+                                    <th>作者</th>
+                                    <th>ISBN</th>
+                                    <th>出版社</th>
+                                    <th>分类</th>
+                                    <th>总数量</th>
+                                    <th>在馆数量</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 添加图书页面 -->
+                <div id="add-book" class="page">
+                    <div class="page-header">
+                        <h2>添加图书</h2>
+                    </div>
+                    <form id="book-form" class="form">
+                        <div class="form-group">
+                            <label for="book-title">书名</label>
+                            <input type="text" id="book-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-author">作者</label>
+                            <input type="text" id="book-author" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-isbn">ISBN</label>
+                            <input type="text" id="book-isbn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-publisher">出版社</label>
+                            <input type="text" id="book-publisher">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-publish-date">出版日期</label>
+                            <input type="date" id="book-publish-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-category">分类</label>
+                            <input type="text" id="book-category">
+                        </div>
+                        <div class="form-group">
+                            <label for="book-total-count">总数量</label>
+                            <input type="number" id="book-total-count" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="book-available-count">在馆数量</label>
+                            <input type="number" id="book-available-count" min="0" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">保存</button>
+                            <button type="button" id="cancel-book-form">取消</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 用户列表页面 -->
+                <div id="users-list" class="page">
+                    <div class="page-header">
+                        <h2>用户列表</h2>
+                        <div class="search-bar">
+                            <input type="text" id="user-search" placeholder="搜索姓名、学号/工号...">
+                            <button id="search-users">搜索</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>姓名</th>
+                                    <th>学号/工号</th>
+                                    <th>联系方式</th>
+                                    <th>身份类型</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 添加用户页面 -->
+                <div id="add-user" class="page">
+                    <div class="page-header">
+                        <h2>添加用户</h2>
+                    </div>
+                    <form id="user-form" class="form">
+                        <div class="form-group">
+                            <label for="user-name">姓名</label>
+                            <input type="text" id="user-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-student-id">学号/工号</label>
+                            <input type="text" id="user-student-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-contact">联系方式</label>
+                            <input type="text" id="user-contact">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-type">身份类型</label>
+                            <select id="user-type" required>
+                                <option value="student">学生</option>
+                                <option value="teacher">教师</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">保存</button>
+                            <button type="button" id="cancel-user-form">取消</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 办理借阅页面 -->
+                <div id="borrow-book" class="page">
+                    <div class="page-header">
+                        <h2>办理借阅</h2>
+                    </div>
+                    <form id="borrow-form" class="form">
+                        <div class="form-group">
+                            <label for="borrow-student-id">学号/工号</label>
+                            <input type="text" id="borrow-student-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="borrow-book-id">图书ID</label>
+                            <input type="number" id="borrow-book-id" min="1" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">确认借阅</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 办理归还页面 -->
+                <div id="return-book" class="page">
+                    <div class="page-header">
+                        <h2>办理归还</h2>
+                    </div>
+                    <form id="return-form" class="form">
+                        <div class="form-group">
+                            <label for="return-record-id">借阅记录ID</label>
+                            <input type="number" id="return-record-id" min="1" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">确认归还</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 续借图书页面 -->
+                <div id="renew-book" class="page">
+                    <div class="page-header">
+                        <h2>续借图书</h2>
+                    </div>
+                    <form id="renew-form" class="form">
+                        <div class="form-group">
+                            <label for="renew-record-id">借阅记录ID</label>
+                            <input type="number" id="renew-record-id" min="1" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">确认续借</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 当前借阅页面 -->
+                <div id="current-borrows" class="page">
+                    <div class="page-header">
+                        <h2>当前借阅记录</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="current-borrows-table">
+                            <thead>
+                                <tr>
+                                    <th>记录ID</th>
+                                    <th>用户姓名</th>
+                                    <th>学号/工号</th>
+                                    <th>图书名称</th>
+                                    <th>借书日期</th>
+                                    <th>应还日期</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 历史借阅页面 -->
+                <div id="history-borrows" class="page">
+                    <div class="page-header">
+                        <h2>历史借阅记录</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="history-borrows-table">
+                            <thead>
+                                <tr>
+                                    <th>记录ID</th>
+                                    <th>用户姓名</th>
+                                    <th>学号/工号</th>
+                                    <th>图书名称</th>
+                                    <th>借书日期</th>
+                                    <th>应还日期</th>
+                                    <th>还书日期</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 借阅规则页面 -->
+                <div id="borrow-rules" class="page">
+                    <div class="page-header">
+                        <h2>借阅规则管理</h2>
+                    </div>
+                    <div class="rules-container">
+                        <div id="rules-list"></div>
+                    </div>
+                </div>
+
+                <!-- 逾期管理页面 -->
+                <div id="overdue-records" class="page">
+                    <div class="page-header">
+                        <h2>逾期未还记录</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="overdue-table">
+                            <thead>
+                                <tr>
+                                    <th>记录ID</th>
+                                    <th>用户姓名</th>
+                                    <th>学号/工号</th>
+                                    <th>图书名称</th>
+                                    <th>应还日期</th>
+                                    <th>逾期天数</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 借阅排行页面 -->
+                <div id="top-books" class="page">
+                    <div class="page-header">
+                        <h2>图书借阅排行榜</h2>
+                    </div>
+                    <div class="stats-container">
+                        <div id="top-books-list" class="stats-list"></div>
+                    </div>
+                </div>
+
+                <!-- 用户统计页面 -->
+                <div id="user-stats" class="page">
+                    <div class="page-header">
+                        <h2>用户借阅统计</h2>
+                    </div>
+                    <div class="table-container">
+                        <table id="user-stats-table">
+                            <thead>
+                                <tr>
+                                    <th>用户ID</th>
+                                    <th>姓名</th>
+                                    <th>学号/工号</th>
+                                    <th>身份类型</th>
+                                    <th>借阅次数</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 分类统计页面 -->
+                <div id="category-stats" class="page">
+                    <div class="page-header">
+                        <h2>图书分类借阅统计</h2>
+                    </div>
+                    <div class="stats-container">
+                        <div id="category-stats-list" class="stats-list"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
